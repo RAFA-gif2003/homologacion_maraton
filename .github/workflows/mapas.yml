@@ -7,19 +7,17 @@ permissions:
 jobs:
   descarga:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Ortofoto PNOA de la zona de aparcamiento
+      - name: Edificios del Catastro (INSPIRE BU) de Elche y Alicante, recortados al corredor
         run: |
-          mkdir -p mapas
-          for w in det,720235,4247059,720655,4247339,3500,2333 sit,719645,4246699,721245,4247699,3200,2000; do
-            IFS=, read n x0 y0 x1 y1 W H <<< "$w"
-            for i in 1 2 3; do
-              curl -sf --max-time 180 -o "mapas/${n}_${x0}_${y0}_${x1}_${y1}.jpg" "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:25830&BBOX=${x0},${y0},${x1},${y1}&WIDTH=${W}&HEIGHT=${H}&FORMAT=image/jpeg" && file mapas/${n}_*.jpg | grep -q JPEG && break
-              rm -f mapas/${n}_*.jpg; sleep 5
-            done
-          done
+          pip install -q geopandas pyogrio
+          mkdir -p mapas cat
+          curl -sfL --max-time 120 -o feed.xml "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" || true
+          ls -la feed.xml; grep -oE 'https?://[^"<]*\.zip' feed.xml | grep -E '/03014-|/03065-' | sort -u | tee urls.txt
+          while read u; do n=$(basename "$u" .zip); mkdir -p cat/$n; curl -sfL --max-time 900 -o cat/$n.zip "$u" && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n; done < urls.txt
+          python3 poi/catastro.py
           ls -la mapas
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add mapas && git commit -m "Ortofoto PNOA (© IGN)" && git push
+          git add mapas && git commit -m "Edificios Catastro INSPIRE (© Dirección General del Catastro)" && git push
