@@ -4,7 +4,9 @@ from shapely.ops import unary_union
 R = json.load(open('poi/ruta.json'))
 ruta = LineString(R).buffer(700)
 out = []
-for f in glob.glob('cat/*/*building*part*.gml') + glob.glob('cat/*/*BU.buildingpart.gml') + glob.glob('cat/*/*buildingpart*.gml'):
+fs = sorted({f for f in glob.glob('cat/**/*.gml', recursive=True) if 'buildingpart' in f.lower()})
+print('gml:', glob.glob('cat/**/*.gml', recursive=True), flush=True)
+for f in fs:
     print('leyendo', f, flush=True)
     g = gpd.read_file(f)
     print(len(g), g.crs, list(g.columns)[:20], flush=True)
