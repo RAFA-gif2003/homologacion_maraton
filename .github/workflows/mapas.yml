@@ -23,7 +23,7 @@ jobs:
           head -c 3000 feed.xml >> $D 2>/dev/null || true; echo >> $D
           grep -oE 'https?://[^"<]*\.zip' feed.xml | grep -iE 'ALICANTE|ALACANT|ELCHE|ELX' | sort -u > urls.txt || true
           cat urls.txt >> $D
-          while read u; do n=$(basename "$u" .zip); mkdir -p cat/$n; curl -sfL -A "$UA" --max-time 900 -o cat/$n.zip "$u" && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n >> $D; done < urls.txt
+          while read -r u; do n=$(basename "$u" .zip); mkdir -p cat/$n; e="${u// /%20}"; curl -sSfL -A "$UA" --max-time 900 -o cat/$n.zip "$e" >> $D 2>&1 && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n >> $D; done < urls.txt
           python3 poi/catastro.py >> $D 2>&1 || true
           ls -la mapas
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
