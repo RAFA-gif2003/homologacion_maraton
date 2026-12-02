@@ -7,24 +7,16 @@ permissions:
 jobs:
   descarga:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Edificios del Catastro (INSPIRE BU) de Elche y Alicante, recortados al corredor
+      - name: MDT05 del IGN (WCS), teselas que faltan para el relieve del vídeo
         run: |
-          pip install -q geopandas pyogrio
-          mkdir -p mapas cat
-          UA="Mozilla/5.0 (X11; Linux x86_64)"
-          D=mapas/catastro_debug.txt; : > $D
-          for f in "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "http://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml" "https://www.catastro.minhap.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml"; do
-            curl -sSL -A "$UA" --max-time 120 -o feed.xml -w "%{http_code} %{size_download} $f\n" "$f" >> $D 2>&1 || echo "curl fallo $f" >> $D
-            if grep -q '\.zip' feed.xml 2>/dev/null; then break; fi
+          mkdir -p mdt
+          for t in 696000,4241192 696000,4245288 696000,4249384 700096,4245288 700096,4249384 704192,4245288 704192,4249384 708288,4233000 708288,4245288 708288,4249384 712384,4233000 712384,4249384 716480,4233000 720576,4233000 720576,4237096; do
+            x0=${t%,*}; y0=${t#*,}; x1=$((x0+4096)); y1=$((y0+4096))
+            curl -sf --max-time 180 -o "mdt/mdt5_${x0}_${y0}.tif" "https://servicios.idee.es/wcs-inspire/mdt?SERVICE=WCS&REQUEST=GetCoverage&VERSION=2.0.1&COVERAGEID=Elevacion25830_5&SUBSET=x(${x0},${x1})&SUBSET=y(${y0},${y1})&FORMAT=image/tiff" || echo "fallo $t"
           done
-          head -c 3000 feed.xml >> $D 2>/dev/null || true; echo >> $D
-          grep -oE 'https?://[^"<]*\.zip' feed.xml | grep -iE 'ALICANTE|ALACANT|ELCHE|ELX' | sort -u > urls.txt || true
-          cat urls.txt >> $D
-          while read -r u; do n=$(basename "$u" .zip); mkdir -p cat/$n; e="${u// /%20}"; curl -sSfL -A "$UA" --max-time 900 -o cat/$n.zip "$e" >> $D 2>&1 && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n >> $D; done < urls.txt
-          python3 poi/catastro.py >> $D 2>&1 || true
-          ls -la mapas
+          ls -la mdt
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add mapas && git commit -m "Edificios Catastro INSPIRE (© Dirección General del Catastro)" && git push
+          git add mdt && git commit -m "MDT05 (© IGN) para el relieve del vídeo" && git push
