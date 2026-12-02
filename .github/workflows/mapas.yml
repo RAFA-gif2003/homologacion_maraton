@@ -14,9 +14,15 @@ jobs:
         run: |
           pip install -q geopandas pyogrio
           mkdir -p mapas cat
-          curl -sfL --max-time 120 -o feed.xml "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" || true
-          ls -la feed.xml; grep -oE 'https?://[^"<]*\.zip' feed.xml | grep -E '/03014-|/03065-' | sort -u | tee urls.txt
-          while read u; do n=$(basename "$u" .zip); mkdir -p cat/$n; curl -sfL --max-time 900 -o cat/$n.zip "$u" && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n; done < urls.txt
+          UA="Mozilla/5.0 (X11; Linux x86_64)"
+          for f in "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "http://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "https://www.catastro.minhap.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml"; do
+            curl -sL -A "$UA" --max-time 120 -o feed.xml -w "%{http_code} $f\n" "$f" || true
+            if grep -q '\.zip' feed.xml 2>/dev/null; then break; fi
+          done
+          head -c 1500 feed.xml || true; echo
+          grep -oE 'https?://[^"<]*\.zip' feed.xml | grep -iE 'ALICANTE|ALACANT|ELCHE|ELX' | sort -u | tee urls.txt || true
+          test -s urls.txt
+          while read u; do n=$(basename "$u" .zip); mkdir -p cat/$n; curl -sfL -A "$UA" --max-time 900 -o cat/$n.zip "$u" && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n; done < urls.txt
           python3 poi/catastro.py
           ls -la mapas
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
