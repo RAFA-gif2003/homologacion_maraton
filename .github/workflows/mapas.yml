@@ -15,15 +15,16 @@ jobs:
           pip install -q geopandas pyogrio
           mkdir -p mapas cat
           UA="Mozilla/5.0 (X11; Linux x86_64)"
-          for f in "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "http://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "https://www.catastro.minhap.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml"; do
-            curl -sL -A "$UA" --max-time 120 -o feed.xml -w "%{http_code} $f\n" "$f" || true
+          D=mapas/catastro_debug.txt; : > $D
+          for f in "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "http://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml" "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml" "https://www.catastro.minhap.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml"; do
+            curl -sSL -A "$UA" --max-time 120 -o feed.xml -w "%{http_code} %{size_download} $f\n" "$f" >> $D 2>&1 || echo "curl fallo $f" >> $D
             if grep -q '\.zip' feed.xml 2>/dev/null; then break; fi
           done
-          head -c 1500 feed.xml || true; echo
-          grep -oE 'https?://[^"<]*\.zip' feed.xml | grep -iE 'ALICANTE|ALACANT|ELCHE|ELX' | sort -u | tee urls.txt || true
-          test -s urls.txt
-          while read u; do n=$(basename "$u" .zip); mkdir -p cat/$n; curl -sfL -A "$UA" --max-time 900 -o cat/$n.zip "$u" && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n; done < urls.txt
-          python3 poi/catastro.py
+          head -c 3000 feed.xml >> $D 2>/dev/null || true; echo >> $D
+          grep -oE 'https?://[^"<]*\.zip' feed.xml | grep -iE 'ALICANTE|ALACANT|ELCHE|ELX' | sort -u > urls.txt || true
+          cat urls.txt >> $D
+          while read u; do n=$(basename "$u" .zip); mkdir -p cat/$n; curl -sfL -A "$UA" --max-time 900 -o cat/$n.zip "$u" && unzip -q -o cat/$n.zip -d cat/$n; ls -la cat/$n >> $D; done < urls.txt
+          python3 poi/catastro.py >> $D 2>&1 || true
           ls -la mapas
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           git add mapas && git commit -m "Edificios Catastro INSPIRE (© Dirección General del Catastro)" && git push
