@@ -43,13 +43,35 @@
 https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03065-ELCHE ELX/A.ES.SDGC.BU.03065.zip
 https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03119-SANT JOAN D ALACANT/A.ES.SDGC.BU.03119.zip
 https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03900-ALICANTE ALACANT/A.ES.SDGC.BU.03900.zip
-total 8
-drwxr-xr-x 2 runner runner 4096 Dec  2 19:29 .
-drwxr-xr-x 3 runner runner 4096 Dec  2 19:29 ..
-total 8
-drwxr-xr-x 2 runner runner 4096 Dec  2 19:29 .
-drwxr-xr-x 4 runner runner 4096 Dec  2 19:29 ..
-total 8
-drwxr-xr-x 2 runner runner 4096 Dec  2 19:29 .
-drwxr-xr-x 5 runner runner 4096 Dec  2 19:29 ..
-gml: []
+total 510204
+drwxr-xr-x 2 runner runner      4096 Dec  2 19:30 .
+drwxr-xr-x 3 runner runner      4096 Dec  2 19:29 ..
+-rw-r--r-- 1 runner runner 155743236 Aug 21 17:44 A.ES.SDGC.BU.03065.building.gml
+-rw-r--r-- 1 runner runner 347446506 Aug 21 17:44 A.ES.SDGC.BU.03065.buildingpart.gml
+-rw-r--r-- 1 runner runner  19226000 Aug 21 17:44 A.ES.SDGC.BU.03065.otherconstruction.gml
+-rw-r--r-- 1 runner runner     20011 Aug 21 17:44 A.ES.SDGC.BU.MD.03065.xml
+total 45744
+drwxr-xr-x 2 runner runner     4096 Dec  2 19:30 .
+drwxr-xr-x 4 runner runner     4096 Dec  2 19:30 ..
+-rw-r--r-- 1 runner runner 13618936 Aug 21 19:13 A.ES.SDGC.BU.03119.building.gml
+-rw-r--r-- 1 runner runner 30962844 Aug 21 19:13 A.ES.SDGC.BU.03119.buildingpart.gml
+-rw-r--r-- 1 runner runner  2225585 Aug 21 19:13 A.ES.SDGC.BU.03119.otherconstruction.gml
+-rw-r--r-- 1 runner runner    20024 Aug 21 19:13 A.ES.SDGC.BU.MD.03119.xml
+total 523912
+drwxr-xr-x 2 runner runner      4096 Dec  2 19:30 .
+drwxr-xr-x 5 runner runner      4096 Dec  2 19:30 ..
+-rw-r--r-- 1 runner runner 116835808 Aug 21 16:28 A.ES.SDGC.BU.03900.building.gml
+-rw-r--r-- 1 runner runner 407722393 Aug 21 16:28 A.ES.SDGC.BU.03900.buildingpart.gml
+-rw-r--r-- 1 runner runner  11894281 Aug 21 16:28 A.ES.SDGC.BU.03900.otherconstruction.gml
+-rw-r--r-- 1 runner runner     20017 Aug 21 16:28 A.ES.SDGC.BU.MD.03900.xml
+gml: ['cat/A.ES.SDGC.BU.03065/A.ES.SDGC.BU.03065.otherconstruction.gml', 'cat/A.ES.SDGC.BU.03065/A.ES.SDGC.BU.03065.buildingpart.gml', 'cat/A.ES.SDGC.BU.03065/A.ES.SDGC.BU.03065.building.gml', 'cat/A.ES.SDGC.BU.03900/A.ES.SDGC.BU.03900.buildingpart.gml', 'cat/A.ES.SDGC.BU.03900/A.ES.SDGC.BU.03900.building.gml', 'cat/A.ES.SDGC.BU.03900/A.ES.SDGC.BU.03900.otherconstruction.gml', 'cat/A.ES.SDGC.BU.03119/A.ES.SDGC.BU.03119.otherconstruction.gml', 'cat/A.ES.SDGC.BU.03119/A.ES.SDGC.BU.03119.building.gml', 'cat/A.ES.SDGC.BU.03119/A.ES.SDGC.BU.03119.buildingpart.gml']
+leyendo cat/A.ES.SDGC.BU.03065/A.ES.SDGC.BU.03065.buildingpart.gml
+136014 EPSG:25830 ['gml_id', 'beginLifespanVersion', 'conditionOfConstruction', 'localId', 'namespace', 'horizontalGeometryEstimatedAccuracy', 'horizontalGeometryEstimatedAccuracy_uom', 'horizontalGeometryReference', 'referenceGeometry', 'numberOfFloorsAboveGround', 'heightBelowGround', 'heightBelowGround_uom', 'numberOfFloorsBelowGround', 'geometry']
+en corredor 55340 ['gml_id', 'localId', 'numberOfFloorsAboveGround', 'heightBelowGround', 'heightBelowGround_uom', 'numberOfFloorsBelowGround', 'geometry']
+leyendo cat/A.ES.SDGC.BU.03119/A.ES.SDGC.BU.03119.buildingpart.gml
+12285 EPSG:25830 ['gml_id', 'beginLifespanVersion', 'conditionOfConstruction', 'localId', 'namespace', 'horizontalGeometryEstimatedAccuracy', 'horizontalGeometryEstimatedAccuracy_uom', 'horizontalGeometryReference', 'referenceGeometry', 'numberOfFloorsAboveGround', 'heightBelowGround', 'heightBelowGround_uom', 'numberOfFloorsBelowGround', 'geometry']
+en corredor 0 ['gml_id', 'localId', 'numberOfFloorsAboveGround', 'heightBelowGround', 'heightBelowGround_uom', 'numberOfFloorsBelowGround', 'geometry']
+leyendo cat/A.ES.SDGC.BU.03900/A.ES.SDGC.BU.03900.buildingpart.gml
+159967 EPSG:25830 ['gml_id', 'beginLifespanVersion', 'conditionOfConstruction', 'localId', 'namespace', 'horizontalGeometryEstimatedAccuracy', 'horizontalGeometryEstimatedAccuracy_uom', 'horizontalGeometryReference', 'referenceGeometry', 'numberOfFloorsAboveGround', 'heightBelowGround', 'heightBelowGround_uom', 'numberOfFloorsBelowGround', 'geometry']
+en corredor 23241 ['gml_id', 'localId', 'numberOfFloorsAboveGround', 'heightBelowGround', 'heightBelowGround_uom', 'numberOfFloorsBelowGround', 'geometry']
+total 78581
