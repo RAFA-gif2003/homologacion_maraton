@@ -1,0 +1,55 @@
+200 247122 https://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:georss="http://www.georss.org/georss"  xmlns:inspire_dls = "http://inspire.ec.europa.eu/schemas/inspire_dls/1.0" xml:lang="en"> 
+    <!-- feed title -->
+    <title>Download service of Building. Territorial Office 03 - Alicante</title>
+    <!-- feed subtitle -->
+    <subtitle>INSPIRE Buildings. Spanish Directorate General for Cadastre</subtitle>
+    <!-- link to download service ISO 19139 metadata  -->
+    <link href="http://www.catastro.hacienda.gob.es/INSPIRE/Building/ES.SDGC.BU.DownloadServ.MD.xml" rel="describedby" type="application/vnd.iso.19139+xml"/>
+    <!-- self-referencing link to this feed -->
+    <link href="http://www.catastro.hacienda.gob.es/INSPIRE/Building/03/ES.SDGC.BU.atom_03.xml" rel="self" type="application/atom+xml" hreflang="en" title="This document"/>
+    <link href="http://www.catastro.hacienda.gob.es/" rel="alternate" type="text/html" hreflang="en" title="Cadastral web page"/>
+    <!-- identifier -->
+    <id>http://www.catastro.hacienda.gob.es/INSPIRE/Building/03/ES.SDGC.BU.atom_03.xml</id>
+    <!-- rights, access restrictions -->
+    <rights>This service can be used free of charge in every instance,  as long as that the D. G. of the Cadastre (Ministry of Finance)  is mentioned as author and owner of the information</rights>
+    <!-- date/time of last update of feed-->
+    <updated>2026-08-21T00:00:00Z</updated>
+    <!-- author info -->
+    <author>
+        <name>productosyservicios</name>
+        <email>productosyservicios@catastro.hacienda.gob.es</email>
+    </author>
+    <!-- pre-defined dataset -->
+    <entry>
+		<!-- title for pre-defined dataset -->
+		<title> 03002-AGOST buildings</title>
+		<!-- Spatial Dataset Unique Resourse Identifier for this dataset-->
+		<inspire_dls:spatial_dataset_identifier_code>BU</inspire_dls:spatial_dataset_identifier_code>
+		<inspire_dls:spatial_dataset_identifier_namespace>SDGC</inspire_dls:spatial_dataset_identifier_namespace>
+		<content type="xhtml" xml:lang="en">
+		  <div xmlns="http://www.w3.org/1999/xhtml">
+		  </div>
+		</content>
+        <link rel="enclosure" href="https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03002-AGOST/A.ES.SDGC.BU.03002.zip" type="application/atom+xml" hreflang="en" />
+        <!-- identifier for pre-defined dataset -->
+        <id>https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03002-AGOST/A.ES.SDGC.BU.03002.zip</id>
+        <!-- rights, access info for pre-defined dataset -->
+        <rights>This service can be used free of charge in every instance,  as long as that the D. G. of the Cadastre (Ministry of Finance)  is mentioned as author and owner of the information</rights>
+        <!-- last date/time pre-defined dataset was updated -->
+        <updated>2026-08-21T00:00:00Z</updated>
+        <!-- optional GeoRSS-Simple bounding box of the pre-defined datas
+https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03065-ELCHE ELX/A.ES.SDGC.BU.03065.zip
+https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03119-SANT JOAN D ALACANT/A.ES.SDGC.BU.03119.zip
+https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03900-ALICANTE ALACANT/A.ES.SDGC.BU.03900.zip
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec  2 19:29 .
+drwxr-xr-x 3 runner runner 4096 Dec  2 19:29 ..
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec  2 19:29 .
+drwxr-xr-x 4 runner runner 4096 Dec  2 19:29 ..
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec  2 19:29 .
+drwxr-xr-x 5 runner runner 4096 Dec  2 19:29 ..
+gml: []
