@@ -1,0 +1,4 @@
+atom ok http://www.catastro.hacienda.gob.es/INSPIRE/buildings/03/ES.SDGC.bu.atom_03.xml
+urls ['https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03900-ALICANTE ALACANT/A.ES.SDGC.BU.03900.zip']
+zip [('A.ES.SDGC.BU.03900.building.gml', 116835808), ('A.ES.SDGC.BU.03900.buildingpart.gml', 407722393), ('A.ES.SDGC.BU.03900.otherconstruction.gml', 11894281), ('A.ES.SDGC.BU.MD.03900.xml', 20017)]
+partes 159967 guardadas 95737
