@@ -1,20 +1,18 @@
-name: edificios-catastro
+name: logo-carrera
 on:
   push:
     branches: [mapas-tmp]
-    paths: ['.github/workflows/mapas.yml','tools/**']
+    paths: ['.github/workflows/mapas.yml','tools/logo.py']
 permissions:
   contents: write
 jobs:
   descarga:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Edificios de Catastro (INSPIRE) con número de plantas
+      - name: Logo de la web de la carrera
         run: |
-          mkdir -p edificios
-          python3 tools/catastro_bu.py || true
-          cat edificios/log.txt || true
+          python3 tools/logo.py || true
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add edificios && git commit -m "Edificios de Catastro (INSPIRE) para el vídeo de la media maratón" && git push
+          git add logo && git commit -m "Logo e imágenes de la web de la media maratón" && git push
